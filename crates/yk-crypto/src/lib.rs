@@ -31,6 +31,20 @@ impl Keypair {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sign_and_verify() {
+        let kp = Keypair::generate();
+        let msg = b"hello";
+        let sig = kp.sign(msg);
+        assert!(kp.verify(msg, &sig));
+        assert!(!kp.verify(b"bye", &sig));
+    }
+}
+
 impl Drop for Keypair {
     fn drop(&mut self) {
         // Best-effort wipe

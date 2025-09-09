@@ -1,12 +1,29 @@
 //! yk-p2p: réseau P2P modulaire (squelette)
 
+#[derive(Clone, Debug)]
+pub enum Transport { Tcp, Quic }
+
+#[derive(Clone, Debug)]
+pub enum Security { Noise }
+
+#[derive(Clone, Debug)]
 pub struct P2pConfig {
     pub listen_addr: String,
+    pub transport: Transport,
+    pub security: Security,
+    pub enable_kademlia: bool,
+    pub enable_gossipsub: bool,
 }
 
 impl Default for P2pConfig {
     fn default() -> Self {
-        Self { listen_addr: "/ip4/0.0.0.0/tcp/0".to_string() }
+        Self {
+            listen_addr: "/ip4/0.0.0.0/tcp/0".to_string(),
+            transport: Transport::Tcp,
+            security: Security::Noise,
+            enable_kademlia: true,
+            enable_gossipsub: true,
+        }
     }
 }
 

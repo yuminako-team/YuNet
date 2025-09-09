@@ -78,3 +78,22 @@ impl Store {
         self.get(&cid.0)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn kv_roundtrip() {
+        let s = Store::open_in_memory();
+        s.put(b"k", b"v");
+        assert_eq!(s.get(b"k").unwrap(), b"v");
+    }
+
+    #[test]
+    fn blob_roundtrip() {
+        let s = Store::open_in_memory();
+        let cid = s.put_blob(b"blob");
+        assert_eq!(s.get_blob(&cid).unwrap(), b"blob");
+    }
+}
