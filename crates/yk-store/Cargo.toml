@@ -1,0 +1,17 @@
+[package]
+name = "yk-store"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+thiserror = "1"
+
+[features]
+default = []
+rocksdb = ["dep:rocksdb"]
+
+[dependencies.rocksdb]
+version = "0.22"
+optional = true

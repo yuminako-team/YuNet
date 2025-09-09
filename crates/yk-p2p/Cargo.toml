@@ -1,0 +1,16 @@
+[package]
+name = "yk-p2p"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+tracing = "0.1"
+
+[features]
+default = []
+libp2p = ["dep:libp2p"]
+
+[dependencies.libp2p]
+version = "0.53"
+optional = true

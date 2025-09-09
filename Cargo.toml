@@ -1,0 +1,23 @@
+[package]
+name = "yunet"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+members = [
+	"crates/yk-p2p",
+	"crates/yk-store",
+	"crates/yk-crypto",
+	"crates/yk-runtime",
+	"crates/yk-consensus",
+	"crates/yk-rpc",
+]
+resolver = "2"
+
+[dependencies]
+yk-p2p = { path = "crates/yk-p2p" }
+yk-store = { path = "crates/yk-store" }
+yk-crypto = { path = "crates/yk-crypto" }
+yk-runtime = { path = "crates/yk-runtime" }
+yk-consensus = { path = "crates/yk-consensus" }
+yk-rpc = { path = "crates/yk-rpc" }
